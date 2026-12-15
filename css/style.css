@@ -1,0 +1,296 @@
+/* ============================================================
+   SBS SCRAP WALA — style.css
+   Yeh website ki saari design / colours wali file hai.
+   Colours badalne ke liye sirf neeche :root wale variables badlein.
+   File structure:
+     index.html            <- page ka content
+     assets/css/style.css  <- yeh file (design)
+     assets/js/script.js   <- slider / map ka code
+     assets/img/           <- saari photos
+   ============================================================ */
+:root{
+  --bg:#f4f6f3; --surface:#ffffff; --surface-2:#eef2ee;
+  --ink:#1a211c; --muted:#525f56; --line:#dbe1da;
+  --brand:#0f5132; --brand-deep:#09331e; --brand-soft:#e2efe6;
+  --accent:#d95a08; --accent-hover:#b94a05; --accent-ink:#ffffff; --accent-soft:#fdeee0;
+  --wa:#14804a; --wa-deep:#0e6639;
+  --star:#d99300;
+  --shadow:0 12px 32px rgba(18,38,24,.12);
+  --shadow-sm:0 3px 12px rgba(18,38,24,.07);
+  --radius:14px;
+  --pad-x:clamp(16px,4vw,28px);
+  --nav-h:64px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111613; --surface:#1a201c; --surface-2:#222a24;
+    --ink:#edf2ed; --muted:#a9b6ad; --line:#2c352e;
+    --brand:#2f9e63; --brand-deep:#0a2a19; --brand-soft:#1d2f24;
+    --accent:#ef7a24; --accent-hover:#ff8b3d; --accent-soft:#38220f;
+    --wa:#1d9e5f; --wa-deep:#178a4c;
+    --shadow:0 12px 32px rgba(0,0,0,.5);
+    --shadow-sm:0 3px 12px rgba(0,0,0,.35);
+  }
+}
+
+/* ---------- Base: har device par bina overlap / cut ke ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:clamp(16px,1.05vw + 13px,17.5px);line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word;
+}
+img,iframe,svg{max-width:100%}
+img{display:block;height:auto}
+a{color:inherit}
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1140px,100%);margin-inline:auto;padding-inline:var(--pad-x)}
+section{padding:clamp(40px,6vw,64px) 0 4px;scroll-margin-top:calc(var(--nav-h) + 14px)}
+h2{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:clamp(30px,4.6vw,44px);font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:.01em;margin:0}
+.sec-head{max-width:680px}
+.sec-head p{color:var(--muted);margin:9px 0 0}
+.sec-rule{width:54px;height:4px;border-radius:2px;background:var(--accent);margin-bottom:14px}
+
+/* ---------- Top strip ---------- */
+.topstrip{background:var(--brand-deep);color:#e8f4ea;font-size:14.5px}
+.topstrip .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.topstrip b{font-weight:600}
+.dot-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:7px;vertical-align:1px;flex:none}
+.topstrip a{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.topstrip a:hover{text-decoration:underline}
+
+/* ---------- Sticky navigation ---------- */
+.nav{position:sticky;top:0;z-index:60;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.nav .wrap{display:flex;align-items:center;gap:14px;min-height:var(--nav-h);padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0;margin-right:auto}
+.brand>span:last-child{min-width:0}
+.brand-mark{flex:none;width:44px;height:44px;border-radius:10px;background:var(--brand-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;letter-spacing:.03em}
+.brand-name{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(20px,3.2vw,26px);line-height:1.05;text-transform:uppercase}
+.brand-name span{color:var(--accent)}
+.brand-sub{display:block;font-size:12.5px;color:var(--muted);line-height:1.25;margin-top:2px}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:15.5px;padding:9px 12px;border-radius:8px;white-space:nowrap}
+.nav-links a:hover{background:var(--brand-soft);color:var(--brand)}
+@media (prefers-color-scheme: dark){.nav-links a:hover{color:#7fd6a4}}
+.nav-call{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;font-size:15.5px;padding:11px 18px;border-radius:9px;white-space:nowrap;min-height:2.75rem}
+.nav-call:hover{background:var(--accent-hover)}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(26px,4.5vw,44px) 0 6px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,38px);align-items:center}
+.hero-grid>*{min-width:0}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600;line-height:1.3}
+.pill.open{background:var(--brand-soft);border-color:transparent;color:var(--brand)}
+@media (prefers-color-scheme: dark){.pill.open{color:#7fd6a4}}
+.pill .stars{color:var(--star);letter-spacing:1px;font-size:13px;white-space:nowrap}
+h1{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:clamp(44px,8.4vw,88px);font-weight:700;line-height:.98;text-transform:uppercase;letter-spacing:.01em;margin:0}
+h1 .wala{color:var(--accent)}
+/* H1 ke andar jagah wali line (SEO: Ahmedabad / Vastrapur) — design same rakha hai */
+h1 .h1-place{display:block;font-size:clamp(21px,3.4vw,32px);font-weight:600;line-height:1.1;color:var(--brand);margin-top:10px}
+@media (prefers-color-scheme: dark){h1 .h1-place{color:#7fd6a4}}
+.hero-addr address,.row address{font-style:normal}
+.hero-sub{font-size:clamp(17px,2vw,19.5px);color:var(--muted);margin:15px 0 0;max-width:34em}
+.hero-sub strong{color:var(--ink)}
+.hero-addr{display:flex;gap:9px;align-items:flex-start;margin-top:15px;font-weight:500}
+.hero-addr svg{flex:none;margin-top:3px}
+.cta-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;padding:13px 21px;font-weight:700;font-size:16.5px;line-height:1.25;text-align:center;text-decoration:none;border:2px solid transparent;cursor:pointer;min-height:2.9rem;max-width:100%;transition:background .15s ease,border-color .15s ease,transform .12s ease}
+.btn svg{flex:none}
+.btn:active{transform:scale(.98)}
+.btn-call{background:var(--accent);color:var(--accent-ink)}
+.btn-call:hover{background:var(--accent-hover)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-deep)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+/* ---------- Hero photo slider (swipe / drag / arrows / dots) ---------- */
+.hero-photo{position:relative;min-width:0}
+.slider-viewport{overflow:hidden;border-radius:18px;box-shadow:var(--shadow);touch-action:pan-y;cursor:grab}
+.slider-viewport:active{cursor:grabbing}
+.slider-track{display:flex;transition:transform .55s cubic-bezier(.25,.8,.3,1);will-change:transform}
+.slider-track.dragging{transition:none}
+.slide{flex:0 0 100%;min-width:0;margin:0}
+.slide img{width:100%;height:clamp(270px,32vw,420px);object-fit:cover;object-position:center 42%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.photo-tag{position:absolute;left:14px;bottom:14px;max-width:min(430px,calc(100% - 132px));background:rgba(9,28,17,.9);color:#fff;border-radius:11px;padding:11px 15px;font-size:15px;font-weight:600;line-height:1.35;pointer-events:none}
+.photo-tag .tag-title{display:block}
+.photo-tag .tag-sub{display:block;font-weight:400;font-size:13.5px;color:#cfe3d4;margin-top:2px}
+.slide-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border:none;border-radius:50%;background:rgba(9,28,17,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s ease}
+.slide-btn:hover{background:rgba(9,28,17,.92)}
+.slide-btn.prev{left:12px}
+.slide-btn.next{right:12px}
+.slide-count{position:absolute;top:12px;right:12px;z-index:3;background:rgba(9,28,17,.72);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;pointer-events:none}
+.slide-dots{position:absolute;right:16px;bottom:18px;z-index:3;display:flex;gap:7px}
+.slide-dots button{width:10px;height:10px;border:none;border-radius:999px;padding:0;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s ease,background .25s ease}
+.slide-dots button.active{width:26px;background:#fff}
+
+/* ---------- Trust strip ---------- */
+.trust{margin-top:clamp(28px,4vw,40px);background:rgba(255,255,255,.22);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px}
+.trust .cell{background:var(--brand);color:#fff;padding:19px 21px;min-width:0}
+.trust .num{font-family:"Barlow Condensed",sans-serif;font-size:clamp(26px,3.4vw,32px);font-weight:700;line-height:1.05}
+.trust .lbl{font-size:14px;color:#d3e9da;margin-top:4px;line-height:1.4}
+
+/* ---------- Services ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:14px;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;min-width:0;box-shadow:var(--shadow-sm)}
+.card .ic{width:46px;height:46px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:13px}
+.card h3{font-size:19.5px;font-weight:700;line-height:1.25;margin:0}
+.card p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+
+/* ---------- Gallery (asli photos) ---------- */
+.gallery-head{margin-top:clamp(34px,5vw,48px);max-width:680px}
+.gallery-head h3{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:clamp(25px,3.6vw,34px);font-weight:700;line-height:1.08;text-transform:uppercase;margin:0}
+.gallery-head p{color:var(--muted);margin:8px 0 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,238px),1fr));gap:14px;margin-top:22px}
+.gallery figure{margin:0;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.gallery img{width:100%;height:clamp(170px,20vw,230px);object-fit:cover;object-position:center 42%}
+/* Poster wali photo poori dikhe, cut na ho — isliye contain + safed background */
+.gallery figure.poster img{object-fit:contain;object-position:center;background:#fff}
+.gallery figcaption{padding:13px 16px;font-weight:600;font-size:15.5px;line-height:1.4}
+.gallery figcaption span{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr));gap:14px;margin-top:26px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;min-width:0;box-shadow:var(--shadow-sm)}
+.step .n{font-family:"Barlow Condensed",sans-serif;font-size:44px;font-weight:700;color:var(--accent);line-height:1}
+.step h3{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:600;text-transform:uppercase;margin:9px 0 0;line-height:1.1}
+.step p{color:var(--muted);margin:7px 0 0;font-size:15.5px}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:24px;display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.faq summary{cursor:pointer;font-weight:700;font-size:16.5px;line-height:1.4;padding:16px 48px 16px 18px;position:relative;list-style:none;min-height:2.75rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:600;color:var(--accent);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 18px 17px;color:var(--muted);font-size:15.5px;max-width:72ch}
+
+/* ---------- Contact / hours ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:26px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(19px,3vw,26px);min-width:0;box-shadow:var(--shadow-sm)}
+.panel h3{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:600;text-transform:uppercase;margin:0 0 8px;line-height:1.1}
+.row{display:flex;gap:13px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start;min-width:0}
+.row:first-of-type{border-top:none}
+.row .ic{flex:none;width:40px;height:40px;border-radius:9px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center}
+.row>div{min-width:0}
+.row .k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.row .v{font-weight:600;font-size:17px;margin-top:2px;line-height:1.4;overflow-wrap:anywhere}
+.row .v a{text-decoration:none}
+.row .v a:hover{text-decoration:underline}
+.row .note{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.45}
+table.hours{width:100%;border-collapse:collapse;font-size:15.5px}
+table.hours td{padding:9px 2px;border-top:1px solid var(--line);vertical-align:top}
+table.hours tr:first-child td{border-top:none}
+table.hours td:last-child{text-align:right;font-weight:700;color:var(--brand);white-space:nowrap;padding-left:12px}
+@media (prefers-color-scheme: dark){table.hours td:last-child{color:#7fd6a4}}
+.open-banner{display:flex;gap:10px;align-items:center;background:var(--brand-soft);border-radius:10px;padding:12px 14px;font-weight:600;margin:6px 0 14px;line-height:1.4}
+.open-banner .dot-live{background:#22a355;margin-right:0}
+
+/* ---------- Map ---------- */
+.map-box{margin-top:16px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-sm)}
+.map-stage{position:relative;background:var(--surface-2);height:clamp(280px,42vw,380px)}
+.map-canvas{position:absolute;inset:0;width:100%;height:100%}
+.map-canvas[hidden],.map-fallback[hidden]{display:none}
+.map-fallback{position:absolute;inset:0;z-index:2;margin:0}
+.map-fallback a.map-fallback-link{display:block;height:100%}
+.map-fallback img{width:100%;height:100%;object-fit:cover}
+.map-attribution{position:absolute;left:0;bottom:0;background:rgba(255,255,255,.88);padding:2px 9px;font-size:12px;color:#333}
+.map-attribution a{color:inherit}
+.map-foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:15px 18px;font-size:15px}
+.map-foot .addr{font-weight:600;min-width:0}
+.map-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.map-links a{font-weight:700;text-decoration:none;white-space:nowrap}
+.map-links a:hover{text-decoration:underline}
+
+/* ---------- Big CTA ---------- */
+.bigcta{margin-top:clamp(38px,5vw,54px);background:var(--brand-deep);color:#fff;border-radius:18px;padding:clamp(28px,5vw,42px) clamp(18px,5vw,36px);text-align:center}
+.bigcta h2{color:#fff}
+.bigcta p{color:#cfe6d6;margin:11px auto 0;max-width:34em}
+.bigcta .cta-row{justify-content:center}
+.bigcta .btn-ghost{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.bigcta .btn-ghost:hover{border-color:#fff;color:#fff}
+
+footer{margin-top:clamp(38px,5vw,54px);border-top:1px solid var(--line);padding:24px 0 30px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+footer a{font-weight:700;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+footer a:hover{text-decoration:underline}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+
+/* ---------- Sticky mobile action bar ---------- */
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:8px;
+  padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.10)}
+.stickybar a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:12px 4px;font-weight:700;font-size:15px;line-height:1.2;text-align:center;text-decoration:none;color:#fff;min-height:2.9rem}
+.stickybar .s-call{background:var(--accent)}
+.stickybar .s-wa{background:var(--wa)}
+.stickybar .s-dir{background:var(--brand)}
+
+/* ---------- Tablet ---------- */
+@media (max-width:960px){
+  .nav-links{display:none}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .slide img{height:clamp(230px,52vw,380px)}
+}
+/* ---------- Phone ---------- */
+@media (max-width:720px){
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gallery img{height:clamp(118px,34vw,170px)}
+  .gallery figcaption{padding:10px 12px;font-size:14.5px}
+  .gallery figcaption span{font-size:13px}
+  .stickybar{display:flex}
+  body{padding-bottom:calc(74px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .topstrip .wrap{justify-content:center;text-align:center}
+  .cta-row .btn{flex:1 1 44%}
+  .bigcta .cta-row .btn{flex:1 1 100%}
+  .brand-sub{display:none}
+  .brand-name{font-size:20px}
+  .nav .wrap{gap:9px}
+  .nav-call{padding:10px 14px;font-size:15px}
+}
+/* ---------- Chhota phone (360px / 320px models) ---------- */
+@media (max-width:430px){
+  h1{font-size:clamp(40px,13vw,54px)}
+  .cta-row .btn{flex:1 1 100%}
+  .nav-call{padding:10px 12px;font-size:14.5px}
+  .nav-call .call-more{display:none}
+  .brand{gap:8px}
+  .brand-name{font-size:18px}
+  .brand-mark{width:38px;height:38px;font-size:16px}
+  .pill{font-size:13px;padding:5px 11px}
+  .photo-tag{left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:14px;padding:9px 12px}
+  .slide-dots{right:auto;left:14px;bottom:auto;top:14px}
+  .slide-btn{width:40px;height:40px}
+  .slide-btn.prev{left:8px}
+  .slide-btn.next{right:8px}
+  .stickybar a{font-size:14px}
+  table.hours{font-size:14.5px}
+  table.hours td:last-child{white-space:normal}
+  .row .v{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .slider-track,.slide-dots button{transition:none}
+}
+@media print{
+  .topstrip,.nav,.stickybar,.cta-row,.map-box{display:none !important}
+  body{padding-bottom:0;background:#fff;color:#000}
+  section{padding-top:22px}
+}
+
+/* ---------- Chhoti utility classes (pehle inline style thi) ---------- */
+.dot-live.green{background:#22a355;margin-right:0}
+footer strong{color:var(--ink)}
+
+/* JavaScript band ho to slider simple scroll ho jata hai,
+   arrow / dots / count chhup jate hain (script.js 'js-ready' class lagata hai) */
+.hero-photo:not(.js-ready) .slider-viewport{overflow-x:auto;cursor:auto}
+.hero-photo:not(.js-ready) .slide-btn,
+.hero-photo:not(.js-ready) .slide-dots,
+.hero-photo:not(.js-ready) .slide-count{display:none}
